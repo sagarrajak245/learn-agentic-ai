@@ -40,8 +40,8 @@ def polish(state: State) -> dict:
 builder = StateGraph(State)
 builder.add_node("write_draft", write_draft)
 builder.add_node("polish", polish)
-builder.add_edge(START, "polish") 
-#builder.add_edge( "polish","write_draft")  # <- the arrow that makes it sequential
+builder.add_edge(START, "write_draft")
+builder.add_edge("write_draft", "polish")  # <- the arrow that makes it sequential
 builder.add_edge("polish", END)
 graph = builder.compile()
 
