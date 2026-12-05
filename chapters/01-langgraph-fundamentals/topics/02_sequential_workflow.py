@@ -40,8 +40,8 @@ def polish(state: State) -> dict:
 builder = StateGraph(State)
 builder.add_node("write_draft", write_draft)
 builder.add_node("polish", polish)
-builder.add_edge(START, "write_draft")
-builder.add_edge("write_draft", "polish")  # <- the arrow that makes it sequential
+builder.add_edge(START, "polish") 
+#builder.add_edge( "polish","write_draft")  # <- the arrow that makes it sequential
 builder.add_edge("polish", END)
 graph = builder.compile()
 
@@ -51,5 +51,7 @@ if __name__ == "__main__":
     for update in graph.stream({"topic": "why graphs help agents"}, stream_mode="updates"):
         print(update)
 
-# BREAK IT: delete the write_draft -> polish edge and connect START to both. What changes? (Hint: they now
-# run in parallel, and polish sees an empty draft. Order is something YOU declare with edges.)
+# BREAK IT: delete the write_draft -> polish edge and connect START to both. What changes? (Answer: they now
+# run in the SAME step, in parallel. Both only see the starting state, so polish crashes with KeyError: 'draft'
+# - the key does not exist yet, it is not empty. An edge is also a data dependency; order is something YOU
+# declare. Nodes in one step cannot see each other's output until the step ends.)

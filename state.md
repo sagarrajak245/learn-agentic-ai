@@ -28,5 +28,15 @@ Before each chapter: agree what to learn and what to build.
 - Grok = xAI or Groq?
 - Commit style: per-chapter commits on a feature branch vs main (ask before first commit).
 
+## Decisions (2026-12-05)
+- Python only. LLM = Groq, model openai/gpt-oss-120b (LLM_PROVIDER=groq in .env). GROQ_API_KEY is set; live calls verified.
+- Commits OK per chapter on branch `chapters` (initial commit on main).
+- Known: langchain-groq + gpt-oss has reported issues with with_structured_output (strict param) and tool_choice; test in Ch 6, fall back to groq SDK.
+- Scripts must run offline (fake replies) when no key.
+- Versions: langgraph 1.2.25, langchain-core 1.9.1, langchain-groq 1.2.1.
+
+## Progress
+- Ch 1 DONE and committed (README theory + 6 topics + ticket_triage project, verified live).
+
 ## Next session
-Start Chapter 1 (langgraph-fundamentals): agree learn/build plan, web-verify resource links, write README theory, then topics/ then project/.
+Chapter 2 (orchestration-patterns): router, supervisor, parallel, evaluator-optimizer, planning, subgraphs, streaming. Agree plan, web-verify links (Microsoft patterns page already verified), README, topics/, project/. Then Ch 3, Ch 4.
