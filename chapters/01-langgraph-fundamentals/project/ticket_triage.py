@@ -156,10 +156,15 @@ if __name__ == "__main__":
         "history": [],
     }
     print("--- live stream (one line per node) ---")
-    for update in graph.stream(ticket, stream_mode="updates"):
-        node, change = next(iter(update.items()))
-        print(f"[{node}] {change}")
-    final = graph.invoke(ticket)
+    final = ticket
+    # Two stream modes at once: "updates" = what each node returned, "values" = full state so far.
+    # The last "values" chunk IS the final state, so we never run the graph (and bill the LLM) twice.
+    for mode, chunk in graph.stream(ticket, stream_mode=["updates", "values"]):
+        if mode == "updates":
+            node, change = next(iter(chunk.items()))
+            print(f"[{node}] {change}")
+        else:
+            final = chunk
     print("\n--- final ---")
     print("reply   :", final["reply"])
     print("attempts:", final["attempts"])
