@@ -38,5 +38,8 @@ Before each chapter: agree what to learn and what to build.
 ## Progress
 - Ch 1 DONE and committed (README theory + 6 topics + ticket_triage project, verified live).
 
+## Progress (cont.)
+- Ch 2 DONE (7 topics + research_brief project, verified offline and live).
+
 ## Next session
-Chapter 2 (orchestration-patterns): router, supervisor, parallel, evaluator-optimizer, planning, subgraphs, streaming. Agree plan, web-verify links (Microsoft patterns page already verified), README, topics/, project/. Then Ch 3, Ch 4.
+Chapter 3 (persistence-and-human-in-the-loop): checkpointing (SqliteSaver), interrupts + approval, durable resume, failure mid-node. Then Ch 4 context-engineering. NOTE: user has an uncommitted personal edit in ch1 topics/01_state_and_nodes.py - never commit it unasked; run git diff before every commit.
