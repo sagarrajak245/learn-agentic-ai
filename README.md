@@ -12,7 +12,7 @@ The scripts run without an API key.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)
-![Chapters](https://img.shields.io/badge/chapters-7%20of%2018%20ready-orange)
+![Chapters](https://img.shields.io/badge/chapters-8%20of%2018%20ready-orange)
 ![API key](https://img.shields.io/badge/API%20key-optional-brightgreen)
 
 [**Start in 5 minutes →**](#quick-start) · [Chapters](#chapters) · [How to study](#how-to-study) · [Contributing](#contributing)
@@ -36,7 +36,7 @@ use it as a structured refresher.
 
 ## 🚦 Project status
 
-This is a work in progress. **Chapters 1 to 7 are complete.** Chapters 8 to 18 have an outline of sub-topics, but no
+This is a work in progress. **Chapters 1 to 8 are complete.** Chapters 9 to 18 have an outline of sub-topics, but no
 theory or code yet. The [chapter table](#chapters) shows what is ready.
 
 <a id="quick-start"></a>
@@ -112,7 +112,7 @@ Follow them in order; later chapters build on earlier ones. ✅ ready · 📝 ou
 | 6 | [Tool calling and MCP](chapters/06-tool-calling-and-mcp/README.md) | Schemas, validation, permissions, MCP clients and servers | [Shop agent with its own MCP server](chapters/06-tool-calling-and-mcp/project/agent.py) | ✅ |
 | 7 | [Multi-agent systems](chapters/07-multi-agent-systems/README.md) | Handoffs, shared state vs messages, A2A vs MCP | [Claims team with contracts, one budget and one trace](chapters/07-multi-agent-systems/project/claims_team.py) | ✅ |
 | | **Measuring agents** | | | |
-| 8 | [Evaluation](chapters/08-evaluation/README.md) | Golden datasets, regression tests, LLM-as-a-judge | | 📝 |
+| 8 | [Evaluation](chapters/08-evaluation/README.md) | Golden datasets, regression tests, LLM-as-a-judge | [Eval harness with a release gate](chapters/08-evaluation/project/run_evals.py) | ✅ |
 | 9 | [Monitoring](chapters/09-monitoring/README.md) | P50/P95/P99 latency, cost per task, failure rates | | 📝 |
 | 10 | [Observability and tracing](chapters/10-observability-tracing/README.md) | Traces, runs, token usage, Langfuse | | 📝 |
 | | **Securing agents** | | | |
