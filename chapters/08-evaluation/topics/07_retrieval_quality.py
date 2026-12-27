@@ -10,8 +10,6 @@ For each question, a person marks which documents are relevant. Then, for the fi
   MRR          1 / position of the first relevant result, averaged. High -> good ones are at the top.
 For agents, start with recall: a model can ignore some noise, but it cannot use what is not there.
 
-Chapter 11 looks at retrieval and grounding in more depth.
-
 Read first:
   - Microsoft, evaluating RAG retrieval: https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-information-retrieval
 
