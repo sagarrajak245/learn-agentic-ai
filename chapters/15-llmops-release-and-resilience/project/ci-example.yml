@@ -1,0 +1,29 @@
+# An EXAMPLE of an eval gate with GitHub Actions. It is not active here: GitHub only reads files in .github/workflows/.
+# Chapter 16 explains pipelines in detail.
+name: eval gate
+
+on:
+  pull_request:
+    paths:  # only if something changes the behaviour of the agent
+      - "chapters/15-llmops-release-and-resilience/project/**"
+
+permissions:
+  contents: read  # this job only needs to read the code
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # a hanging LLM call must not cost hours
+    steps:
+      - uses: actions/checkout@v7  # in real projects, use the full commit hash instead of a tag
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      # Without a key, for everybody. Exit code 1 or 2 makes the pull request red.
+      - run: python chapters/15-llmops-release-and-resilience/project/pipeline.py gate r2
+      # With the real model. Pull requests from forks get no secrets, so this step only runs for branches of this repo.
+      - if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python chapters/15-llmops-release-and-resilience/project/pipeline.py gate r2 --live
