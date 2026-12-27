@@ -12,7 +12,7 @@ The scripts run without an API key.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)
-![Chapters](https://img.shields.io/badge/chapters-10%20of%2018%20ready-orange)
+![Chapters](https://img.shields.io/badge/chapters-11%20of%2018%20ready-orange)
 ![API key](https://img.shields.io/badge/API%20key-optional-brightgreen)
 
 [**Start in 5 minutes →**](#quick-start) · [Chapters](#chapters) · [How to study](#how-to-study) · [Contributing](#contributing)
@@ -36,7 +36,7 @@ use it as a structured refresher.
 
 ## 🚦 Project status
 
-This is a work in progress. **Chapters 1 to 10 are complete.** Chapters 11 to 18 have an outline of sub-topics, but no
+This is a work in progress. **Chapters 1 to 11 are complete.** Chapters 12 to 18 have an outline of sub-topics, but no
 theory or code yet. The [chapter table](#chapters) shows what is ready.
 
 <a id="quick-start"></a>
@@ -116,7 +116,7 @@ Follow them in order; later chapters build on earlier ones. ✅ ready · 📝 ou
 | 9 | [Monitoring](chapters/09-monitoring/README.md) | P50/P95/P99 latency, cost per task, failure rates | [Agent recorder, dashboard and alerts](chapters/09-monitoring/project/dashboard.py) | ✅ |
 | 10 | [Observability and tracing](chapters/10-observability-tracing/README.md) | Traces, runs, token usage, Langfuse | [Tracer and trace viewer for a buggy agent](chapters/10-observability-tracing/project/trace_viewer.py) | ✅ |
 | | **Securing agents** | | | |
-| 11 | [Security and guardrails](chapters/11-security-guardrails/README.md) | Prompt injection, data exfiltration, PII, honeytokens | | 📝 |
+| 11 | [Security and guardrails](chapters/11-security-guardrails/README.md) | Prompt injection, data exfiltration, PII, honeytokens | [Attack lab for your own agent](chapters/11-security-guardrails/project/attack_lab.py) | ✅ |
 | 12 | [Identity, authorization and governance](chapters/12-identity-authz-governance/README.md) | Delegation, least privilege, audit, kill switch | | 📝 |
 | | **Running in production** | | | |
 | 13 | [Token economics](chapters/13-token-economics/README.md) | Where tokens go, caching, model routing, budgets | | 📝 |
