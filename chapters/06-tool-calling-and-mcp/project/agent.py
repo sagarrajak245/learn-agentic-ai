@@ -170,7 +170,11 @@ async def answer(question: str, user: str, role: str, approve: Approve) -> tuple
 
 
 def ask_person(name: str, args: dict) -> bool:
-    return input(f"   APPROVE {name}({args})? [y/N] ").strip().lower() == "y"  # anything else means no
+    try:
+        return input(f"   APPROVE {name}({args})? [y/N] ").strip().lower() == "y"  # anything else means no
+    except EOFError:  # no terminal, for example in a pipeline: nobody can answer, and that means no too
+        print("nobody can answer: no")
+        return False
 
 
 def demo_person(name: str, args: dict) -> bool:
