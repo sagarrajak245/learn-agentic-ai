@@ -1,7 +1,4 @@
-python-dotenv
-langgraph
-langchain-core
-langchain-xai
-langchain-groq
-langchain-google-genai
-jupyter
+python-dotenv>=1.0
+langgraph>=1.2,<2
+langchain-core>=1.2,<2
+langchain-groq>=1.1,<2
