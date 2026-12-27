@@ -20,3 +20,6 @@ state.md
 
 # chapter 8: eval baseline, made locally with --save
 chapters/08-evaluation/project/baseline.json
+
+# chapter 9: recorded runs
+chapters/09-monitoring/project/runs.jsonl
