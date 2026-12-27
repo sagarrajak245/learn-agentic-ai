@@ -31,7 +31,7 @@ class State(TypedDict):
 
 # 2) A node: takes the current state, returns ONLY what changed.
 def make_greeting(state: State) -> dict:
-    return {"greeting": f"Hello, {state['name']}!"}
+    return {"greeting": f"Hello, {state['name']}!", "name": state["name"]}  # we can return unchanged keys too, but it's not required
 
 
 # 3) Build the graph: register the node, then draw START -> node -> END.
