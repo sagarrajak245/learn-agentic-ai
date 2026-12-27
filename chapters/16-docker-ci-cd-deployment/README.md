@@ -17,4 +17,4 @@
 - `project/` containerise the level-2 style backend and wire a CI/CD pipeline for it
 
 ## Status
-Not started. Learn/build plan to be agreed before coding.
+Planned. The sub-topics above are the outline; code and theory are not written yet.

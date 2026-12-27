@@ -14,4 +14,4 @@
 - `project/` the chapter mini-project tying the sub-topics together
 
 ## Status
-Not started. Learn/build plan to be agreed before coding.
+Planned. The sub-topics above are the outline; code and theory are not written yet.
