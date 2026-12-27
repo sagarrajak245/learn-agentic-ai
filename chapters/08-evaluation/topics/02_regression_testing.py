@@ -8,7 +8,7 @@ BASELINE, case by case. Do not compare only the two averages: +2 and -2 look lik
   BROKEN     passed before, fails now      <- look at these first, always
   still ok / still failing
 
-Then set a GATE, a rule that decides if the change may go live, and let the CI pipeline run it (chapter 13):
+Then set a GATE, a rule that decides if the change may go live, and let the CI pipeline run it (chapter 15):
   * no case that worked may break, unless a person accepts it
   * critical cases (security, money) must ALL pass, whatever the average says
 

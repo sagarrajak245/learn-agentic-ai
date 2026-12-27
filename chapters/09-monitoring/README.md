@@ -114,7 +114,7 @@ more: its tool fails in 3 of 10 attempts, and only the retries hide it.
 the free plan. Without the recorder we would only have seen "Sorry, something went wrong".
 
 **What it does not do:** one file on one computer is fine for learning. A real system sends the numbers to a monitoring
-service, checks them all the time, and compares with last week. Chapter 13 shows how such a service is deployed.
+service, checks them all the time, and compares with last week. Chapter 16 shows how such a service is deployed.
 
 ## Self-check
 1. Your average latency gets better after a release. Name one bad reason for that.
