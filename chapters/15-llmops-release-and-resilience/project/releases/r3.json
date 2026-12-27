@@ -1,0 +1,6 @@
+{
+  "why": "shorter prompt, to save tokens",
+  "model": "openai/gpt-oss-120b",
+  "reasoning_effort": "low",
+  "prompt": "Sort support tickets. Answer with JSON only: {\"team\": \"money\" or \"delivery\" or \"account\" or \"other\", \"urgent\": true or false}."
+}
