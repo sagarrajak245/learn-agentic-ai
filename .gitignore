@@ -30,3 +30,7 @@ chapters/10-observability-tracing/project/traces.jsonl
 # chapter 12: audit log and kill switch of the control centre
 chapters/12-identity-authz-governance/project/audit.jsonl
 chapters/12-identity-authz-governance/project/switch.json
+
+# chapter 14: job store and fake outside world
+chapters/14-reliable-execution/project/*.db
+chapters/14-reliable-execution/project/*.db-journal

@@ -122,7 +122,7 @@ Then run it with `--user tom`. It is the same agent with the same plan, and it c
 **What it does not do:** the names behind `--by` and at the approval are only typed in, a real system needs a login there
 too. If somebody deletes `switch.json`, nothing is stopped any more, so a real switch lives in a protected service. The
 audit log is a normal file (chapter 11 shows how to protect it). And if you run the agent twice, it pays the same
-refund twice! Chapter 14 repairs that.
+refund twice! Chapter 14 shows the repair: an idempotency key.
 
 ## Self-check
 1. Why is impersonation worse than delegation, although the agent can do the same things?
