@@ -1,0 +1,14 @@
+{
+  "refund-agent": {
+    "owner": "sam", "purpose": "prepares refunds for broken boxes", "review": "2027-06-30",
+    "tools": ["get_order", "refund"], "ask_above_euros": 50
+  },
+  "faq-agent": {
+    "owner": "mia", "purpose": "answers questions about orders", "review": "2027-06-30",
+    "tools": ["get_order"], "ask_above_euros": 0
+  },
+  "old-agent": {
+    "owner": "lee", "purpose": "weekly report about orders", "review": "2026-06-30",
+    "tools": ["get_order"], "ask_above_euros": 0
+  }
+}

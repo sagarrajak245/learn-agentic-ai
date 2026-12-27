@@ -26,3 +26,7 @@ chapters/09-monitoring/project/runs.jsonl
 
 # chapter 10: recorded traces
 chapters/10-observability-tracing/project/traces.jsonl
+
+# chapter 12: audit log and kill switch of the control centre
+chapters/12-identity-authz-governance/project/audit.jsonl
+chapters/12-identity-authz-governance/project/switch.json
