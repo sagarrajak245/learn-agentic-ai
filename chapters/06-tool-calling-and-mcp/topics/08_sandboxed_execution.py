@@ -13,7 +13,7 @@ demo line proves the first part. A real sandbox needs both of these, enforced by
   * FILE isolation    - otherwise it can read ~/.ssh
   * NETWORK isolation - otherwise it can send what it read to someone
 One without the other is not enough. Options: a container with tight settings, gVisor, a small virtual machine
-(Firecracker), or a hosted sandbox. A container for this job could be started like this (chapter 13 covers Docker):
+(Firecracker), or a hosted sandbox. A container for this job could be started like this (chapter 16 covers Docker):
 
   docker run --rm --network none --read-only --memory 256m --cpus 1 --pids-limit 64 --cap-drop ALL
              --security-opt no-new-privileges --user 65534:65534 -v <folder>:/work:ro python:3.11-slim python /work/job.py

@@ -23,3 +23,6 @@ chapters/08-evaluation/project/baseline.json
 
 # chapter 9: recorded runs
 chapters/09-monitoring/project/runs.jsonl
+
+# chapter 10: recorded traces
+chapters/10-observability-tracing/project/traces.jsonl
