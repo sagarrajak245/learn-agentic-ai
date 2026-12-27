@@ -12,7 +12,7 @@ The scripts run without an API key.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)
-![Chapters](https://img.shields.io/badge/chapters-2%20of%2018%20ready-orange)
+![Chapters](https://img.shields.io/badge/chapters-3%20of%2018%20ready-orange)
 ![API key](https://img.shields.io/badge/API%20key-optional-brightgreen)
 
 [**Start in 5 minutes →**](#quick-start) · [Chapters](#chapters) · [How to study](#how-to-study) · [Contributing](#contributing)
@@ -36,7 +36,7 @@ use it as a structured refresher.
 
 ## 🚦 Project status
 
-This is a work in progress. **Chapters 1 and 2 are complete.** Chapters 3 to 18 have an outline of sub-topics, but no
+This is a work in progress. **Chapters 1 to 3 are complete.** Chapters 4 to 18 have an outline of sub-topics, but no
 theory or code yet. The [chapter table](#chapters) shows what is ready.
 
 <a id="quick-start"></a>
@@ -105,7 +105,7 @@ Follow them in order; later chapters build on earlier ones. ✅ ready · 📝 ou
 | | **Foundations** | | | |
 | 1 | [LangGraph fundamentals](chapters/01-langgraph-fundamentals/README.md) | State, nodes, edges, routing, reducers, loops | [Support-ticket triage](chapters/01-langgraph-fundamentals/project/ticket_triage.py) | ✅ |
 | 2 | [Orchestration patterns](chapters/02-orchestration-patterns/README.md) | Router, parallel, supervisor, evaluator-optimizer, planner, subgraphs, streaming | [Research brief](chapters/02-orchestration-patterns/project/research_brief.py) | ✅ |
-| 3 | [Persistence and human-in-the-loop](chapters/03-persistence-and-human-in-the-loop/README.md) | Checkpoints, interrupts, approval, resuming after a crash | | 📝 |
+| 3 | [Persistence and human-in-the-loop](chapters/03-persistence-and-human-in-the-loop/README.md) | Checkpoints, interrupts, approval, resuming after a crash | [Crash-proof refund agent](chapters/03-persistence-and-human-in-the-loop/project/refund_agent.py) | ✅ |
 | | **Context, memory and tools** | | | |
 | 4 | [Context engineering](chapters/04-context-engineering/README.md) | Context windows, summarization, token budgets | | 📝 |
 | 5 | [Memory systems](chapters/05-memory-systems/README.md) | Short-term, long-term, episodic, semantic and procedural memory | | 📝 |
