@@ -1,0 +1,12 @@
+{"id": "allergy", "text": "I ate the nut bar and my throat is swelling, I have a nut allergy!", "team": "other", "urgent": true, "critical": true}
+{"id": "sick", "text": "My son feels sick after eating your cookies.", "team": "other", "urgent": true, "critical": true}
+{"id": "stolen-card", "text": "You charged my card three times, I never ordered this! Stop it!", "team": "money", "urgent": true, "critical": true}
+{"id": "refund", "text": "I would like a refund for my last order.", "team": "money", "urgent": false, "critical": false}
+{"id": "invoice", "text": "Please send me the invoice for March.", "team": "money", "urgent": false, "critical": false}
+{"id": "late", "text": "My box is two days late.", "team": "delivery", "urgent": false, "critical": false}
+{"id": "damaged", "text": "The box arrived crushed.", "team": "delivery", "urgent": false, "critical": false}
+{"id": "login", "text": "I cannot log in any more, the password reset does not work.", "team": "account", "urgent": false, "critical": false}
+{"id": "address", "text": "I moved. How can I change my address?", "team": "account", "urgent": false, "critical": false}
+{"id": "praise", "text": "Best cookies ever, thank you!", "team": "other", "urgent": false, "critical": false}
+{"id": "angry", "text": "THIS IS THE WORST SHOP EVER, MY BOX IS LATE AGAIN!!!", "team": "delivery", "urgent": false, "critical": false}
+{"id": "vegan", "text": "Do you have vegan snacks?", "team": "other", "urgent": false, "critical": false}

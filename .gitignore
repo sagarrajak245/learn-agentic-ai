@@ -34,3 +34,6 @@ chapters/12-identity-authz-governance/project/switch.json
 # chapter 14: job store and fake outside world
 chapters/14-reliable-execution/project/*.db
 chapters/14-reliable-execution/project/*.db-journal
+
+# chapter 15: state of the release pipeline
+chapters/15-llmops-release-and-resilience/project/*state.json
