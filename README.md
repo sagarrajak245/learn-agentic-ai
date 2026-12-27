@@ -12,7 +12,7 @@ The scripts run without an API key.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)
-![Chapters](https://img.shields.io/badge/chapters-12%20of%2018%20ready-orange)
+![Chapters](https://img.shields.io/badge/chapters-13%20of%2018%20ready-orange)
 ![API key](https://img.shields.io/badge/API%20key-optional-brightgreen)
 
 [**Start in 5 minutes →**](#quick-start) · [Chapters](#chapters) · [How to study](#how-to-study) · [Contributing](#contributing)
@@ -36,7 +36,7 @@ use it as a structured refresher.
 
 ## 🚦 Project status
 
-This is a work in progress. **Chapters 1 to 12 are complete.** Chapters 13 to 18 have an outline of sub-topics, but no
+This is a work in progress. **Chapters 1 to 13 are complete.** Chapters 14 to 18 have an outline of sub-topics, but no
 theory or code yet. The [chapter table](#chapters) shows what is ready.
 
 <a id="quick-start"></a>
@@ -119,7 +119,7 @@ Follow them in order; later chapters build on earlier ones. ✅ ready · 📝 ou
 | 11 | [Security and guardrails](chapters/11-security-guardrails/README.md) | Prompt injection, data exfiltration, PII, honeytokens | [Attack lab for your own agent](chapters/11-security-guardrails/project/attack_lab.py) | ✅ |
 | 12 | [Identity, authorization and governance](chapters/12-identity-authz-governance/README.md) | Delegation, least privilege, audit, kill switch | [Control centre with a kill switch](chapters/12-identity-authz-governance/project/control.py) | ✅ |
 | | **Running in production** | | | |
-| 13 | [Token economics](chapters/13-token-economics/README.md) | Where tokens go, caching, model routing, budgets | | 📝 |
+| 13 | [Token economics](chapters/13-token-economics/README.md) | Where tokens go, caching, model routing, budgets | [Cost lab with a budget](chapters/13-token-economics/project/cost_lab.py) | ✅ |
 | 14 | [Reliable execution](chapters/14-reliable-execution/README.md) | Idempotency, retries, queues, outbox, saga | | 📝 |
 | 15 | [LLMOps](chapters/15-llmops-release-and-resilience/README.md) | Prompt versioning, eval-gated CI, rollback, failover | | 📝 |
 | 16 | [Docker, CI/CD and deployment](chapters/16-docker-ci-cd-deployment/README.md) | Images, compose, pipelines, safe deploys | | 📝 |
