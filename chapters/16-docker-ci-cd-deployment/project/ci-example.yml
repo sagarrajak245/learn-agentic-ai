@@ -1,0 +1,63 @@
+# An EXAMPLE pipeline for GitHub Actions. It is not active here: GitHub only reads files in .github/workflows/.
+# To use it, copy it there. The evals of chapter 15 would be one more job between "check" and "image".
+name: ticket agent
+
+on:
+  pull_request:
+    paths: ["chapters/16-docker-ci-cd-deployment/project/**"]
+  push:
+    branches: [main]
+    paths: ["chapters/16-docker-ci-cd-deployment/project/**"]
+
+permissions:
+  contents: read  # the default for all jobs
+
+concurrency:  # a new push stops the old run of the same branch, but never a run on main
+  group: ticket-agent-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+defaults:
+  run:
+    working-directory: chapters/16-docker-ci-cd-deployment/project
+
+jobs:
+  check:  # fast and cheap things first
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The long number is the exact version. A tag could be moved to other code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: pip install ruff==0.17.8
+      - run: ruff check --select E4,E7,E9,F,B .
+      - run: python -m unittest
+
+  image:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write  # only this job may upload images
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: a password for this run only
+        run: |
+          echo "DB_PASSWORD=$(openssl rand -hex 12)" >> "$GITHUB_ENV"
+          echo "GROQ_API_KEY=" >> "$GITHUB_ENV"
+      - name: build, start everything, wait until it is healthy
+        run: python3 deploy.py "$GITHUB_SHA"
+      # From here only on main. It uploads exactly the image that was tested, and does not build a new one.
+      - if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/ticket-agent:$GITHUB_SHA"
+          docker tag "ticket-agent:$GITHUB_SHA" "$image"
+          docker push "$image"

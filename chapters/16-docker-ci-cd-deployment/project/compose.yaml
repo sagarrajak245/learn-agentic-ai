@@ -1,0 +1,93 @@
+# CHAPTER 16 PROJECT - the whole system on one machine.
+#
+#   you --> api --> db (the jobs) <-- worker
+#            |
+#            +--> redis (counts the requests per user)
+#
+# Start:  docker compose up --build --wait
+
+name: ticket-agent
+
+x-app: &app  # the same image and settings for api, worker and migrate
+  image: ticket-agent:${IMAGE_TAG:-dev}
+  pull_policy: never  # it is built here (see migrate), and not in a registry
+  environment:
+    DB_HOST: db
+    REDIS_URL: redis://redis:6379/0
+    STEP_SECONDS: ${STEP_SECONDS:-2}
+    DB_PASSWORD_FILE: /run/secrets/db_password  # the name of the file, not the secret
+    GROQ_API_KEY_FILE: /run/secrets/groq_api_key
+  secrets: [db_password, groq_api_key]
+  cap_drop: [ALL]  # no special rights in the Linux kernel
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 512m
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes: ["db-data:/var/lib/postgresql/data"]  # without this, the data die with the container
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 30
+    # No "ports": only the other containers can reach the database.
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  migrate:  # runs once and ends. The others wait for it
+    <<: *app
+    build:  # only ONE service builds. If all three do it, they build the same tag at the same time, and Docker complains
+      context: .
+      args:
+        VERSION: ${IMAGE_TAG:-dev}
+    command: ["python", "-m", "app.migrate"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:${PORT:-8016}:8000"]  # only from this machine
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    healthcheck:
+      # The small image has no curl, but it has Python.
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    stop_grace_period: 40s  # longer than one step, so that it can finish it (topic 05)
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker", "--check"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  db-data:
+
+secrets:  # taken from your environment or .env, and visible as files in /run/secrets
+  db_password:
+    environment: DB_PASSWORD
+  groq_api_key:
+    environment: GROQ_API_KEY

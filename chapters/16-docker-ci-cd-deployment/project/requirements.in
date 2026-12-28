@@ -1,0 +1,7 @@
+# What we really need. requirements.txt is made from this file, with exact versions and hashes:
+#   uv pip compile requirements.in -o requirements.txt --generate-hashes --python-version 3.11 --python-platform linux
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+psycopg[binary]>=3.2,<4
+redis>=5,<8
+groq>=1,<2

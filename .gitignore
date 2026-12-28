@@ -37,3 +37,6 @@ chapters/14-reliable-execution/project/*.db-journal
 
 # chapter 15: state of the release pipeline
 chapters/15-llmops-release-and-resilience/project/*state.json
+
+# chapter 16: which version is deployed on this machine
+chapters/16-docker-ci-cd-deployment/project/.deployed.json
