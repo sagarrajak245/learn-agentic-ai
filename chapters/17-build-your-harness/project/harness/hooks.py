@@ -3,6 +3,7 @@ HOOKS - places in the loop where other code can look and stop. The loop does not
 
 Tracing, budget and guardrails are hooks here. You can add one without touching the loop. A hook that wants to end the
 run raises Stop. If a hook has a bug, the error ends the program. For a guardrail that is right: no check, no action.
+Only the trace catches its own file errors, because a full disk for the logs should not stop the work (topic 07).
 """
 import json
 import time
@@ -39,8 +40,11 @@ class Trace(Hook):
 
     def write(self, event: str, **facts) -> None:
         line = {"time": round(time.time(), 2), "event": event, **facts}
-        with self.path.open("a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        try:
+            with self.path.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        except OSError as e:
+            print(f"  warning: the trace cannot be written: {e}")
         if self.show:
             print("  " + pretty(line))
 

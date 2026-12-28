@@ -78,7 +78,7 @@ def shop_tools(root: Path, memory: Path) -> Registry:
     def remember(note: str) -> str:
         """Save one short fact for later sessions, for example a wish of the user."""
         with memory.open("a", encoding="utf-8", newline="\n") as f:
-            f.write("- " + " ".join(note.split())[:200] + "\n")  # one line, so a note cannot look like instructions
+            f.write("- " + " ".join(note.split())[:200] + "\n")  # one line per note
         return "saved"
 
     return registry

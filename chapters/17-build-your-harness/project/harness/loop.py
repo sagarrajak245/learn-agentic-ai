@@ -44,9 +44,14 @@ class Harness:
             self.repair()
             if task:
                 self.session.add({"role": "user", "content": task})
+            if not self.session.messages:
+                raise Stop("no_task", "this session is empty")
             last = self.session.messages[-1]
-            if last["role"] == "assistant":  # it was finished already
-                return self.end(Result("done", last["content"], 0))
+            if last["role"] == "assistant":  # there is an answer already, but was it ever checked?
+                problem = self.verify()
+                if not problem:
+                    return self.end(Result("done", last["content"], 0))
+                self.add_problem(problem)
             corrections, recent = 0, []
             for step in range(1, self.max_steps + 1):
                 reply = self.ask_model()
@@ -57,7 +62,7 @@ class Harness:
                     corrections += 1
                     if corrections > 2:
                         raise Stop("not_verified", problem)
-                    self.session.add({"role": "user", "content": f"[automatic check] Not finished: {problem}"})
+                    self.add_problem(problem)
                 for call in reply.calls:
                     text = self.run_tool(call)
                     self.session.add_result(call.id, text)
@@ -68,6 +73,9 @@ class Harness:
             raise Stop("max_steps", f"not finished after {self.max_steps} steps")
         except Stop as stop:
             return self.end(Result(stop.reason, stop.detail, step))
+
+    def add_problem(self, problem: str) -> None:
+        self.session.add({"role": "user", "content": f"[automatic check] Not finished: {problem}"})
 
     def ask_model(self):
         view = self.context.build(self.session.messages)
@@ -91,8 +99,12 @@ class Harness:
             args = self.tools.clean(call.name, call.args)  # from here on, only the CLEAN arguments are used
         except ToolError as e:
             return self.after_tool(call.name, call.args or {}, "invalid", f"ERROR {e}")
-        for hook in self.hooks:
-            hook.before_tool(call.name, args)
+        try:
+            for hook in self.hooks:
+                hook.before_tool(call.name, args)
+        except Stop as stop:  # save it as the result, so that the model does not try again in a continued session
+            self.session.add_result(call.id, f"ERROR stopped by a guardrail: {stop.reason}. Do not try again.")
+            raise
         kind = self.tools.kind(call.name)
         decision, why = self.permissions.decide(call.name, kind, args, self.session.tainted)
         if decision == "ask":

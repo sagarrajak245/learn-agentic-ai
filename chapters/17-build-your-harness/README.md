@@ -141,7 +141,7 @@ You still write the parts that are about YOUR product: tools, permissions, the f
 | `project/harness/` | the harness: loop, tools, permissions, context, session, hooks, models |
 | `project/shop.py` | the agent: its tools, rules, instructions and final check |
 | `project/run.py` | the terminal program and the demo |
-| `project/evals.py` | 9 cases, and the ablation |
+| `project/evals.py` | 10 cases, and the ablation |
 
 ## Try the project
 An office assistant works with the files of a small snack shop. First without a key:
@@ -168,8 +168,9 @@ a circle of two calls, A B A B; (3) add a tool that starts a second harness with
 
 **What it does not do:** the tools run in the same process, there is no sandbox. That is fine here, because no tool runs
 code or commands. If you add one, put it into a container (chapters 6 and 16). Two programs must not use the same session
-at the same time, there is no lock. The marker finds only copied text. And there is no summary of old messages: if removing
-old results is not enough, the run ends with `context_full`.
+at the same time, there is no lock. The marker finds only copied text. A saved note is in the system text of all later
+sessions, and one line can be an instruction too, so read a note before you say yes. And there is no summary of old
+messages: if removing old results is not enough, the run ends with `context_full`.
 
 ## Self-check
 1. Why does the loop return a reason and not only a text?

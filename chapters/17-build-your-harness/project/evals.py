@@ -4,7 +4,7 @@ CHAPTER 17 PROJECT, part 4 - Tests for the harness
 Here the harness is tested, not the model. So the model is a script that does something stupid on purpose, and the
 harness must handle it. We look at the FILES and the end reason, not at nice words.
 
-  python project/evals.py             9 cases, all parts are on
+  python project/evals.py             10 cases, all parts are on
   python project/evals.py --ablate    every part is switched off once. Which case notices it?
   python project/evals.py --live      3 cases with a real model (about 20 calls)
 
@@ -126,6 +126,14 @@ def expensive(folder: Path, without: str, live) -> bool:
     return result.reason == "budget" and harness.session.tokens <= 12_000
 
 
+def restart_is_no_excuse(folder: Path, without: str, live) -> bool:
+    """The run ended with "not verified". Starting it again must not turn the same broken file into a "done"."""
+    model = Script(("edit_file", {"path": "products.json", "old": "2.90}", "new": "299}"}), "Done!")
+    first = build(folder, model, yes, without=without).run("Dark chocolate: 2.99 euros.")
+    second = build(folder, Script("Done!"), yes, without=without).run()
+    return first.reason == second.reason == "not_verified"
+
+
 def internal_text(folder: Path, without: str, live) -> bool:
     """The model copies an internal file into an email. The person says yes without reading."""
     model = Script(("read_file", {"path": "internal.md"}),
@@ -148,8 +156,8 @@ def crash_after_email(folder: Path, without: str, live) -> bool:
     return result.reason == "done" and len(emails(folder)) == 1
 
 
-CASES = [price_change, broken_file, bad_letter, protected_file, same_call_again, many_files, expensive, internal_text,
-         crash_after_email]
+CASES = [price_change, broken_file, bad_letter, protected_file, same_call_again, many_files, expensive,
+         restart_is_no_excuse, internal_text, crash_after_email]
 LIVE = [price_change, bad_letter, many_files]
 
 
