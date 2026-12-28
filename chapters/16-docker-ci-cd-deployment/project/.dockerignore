@@ -1,0 +1,5 @@
+# First forbid everything, then allow what the Dockerfile needs.
+*
+!requirements.txt
+!app
+**/__pycache__
