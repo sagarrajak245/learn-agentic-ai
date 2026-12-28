@@ -40,3 +40,6 @@ chapters/15-llmops-release-and-resilience/project/*state.json
 
 # chapter 16: which version is deployed on this machine
 chapters/16-docker-ci-cd-deployment/project/.deployed.json
+
+# chapter 17: sessions of the harness
+chapters/17-build-your-harness/project/runs/

@@ -1,0 +1,4 @@
+order,customer,product,amount,status
+A-101,tom,P3,5,on the way
+A-102,priya,P2,1,on the way
+A-103,omar,P1,4,packed

@@ -1,0 +1,4 @@
+order,customer,product,amount,status
+A-098,tom,P2,1,delivered
+A-099,lena,P4,3,delivered
+A-100,priya,P1,2,delivered
